@@ -7,6 +7,13 @@
   <language>en-gb</language>
   <atom:link href="https://lordphoenixsalvation.github.io/morningstarnews/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
+    <title>Claude Is Barred From Picking Locks</title>
+    <link>https://lordphoenixsalvation.github.io/morningstarnews/posts/2026-12-09.html</link>
+    <guid isPermaLink="true">https://lordphoenixsalvation.github.io/morningstarnews/posts/2026-12-09.html</guid>
+    <pubDate>Wed, 09 Dec 2026 08:00:00 +0000</pubDate>
+    <description>Cryptography gets an AI curfew, parliament gets £3bn of scaffolding, and Derby discovers the virtue of a smaller council tax rise.</description>
+  </item>
+  <item>
     <title>Britain draws a line at sixteen</title>
     <link>https://lordphoenixsalvation.github.io/morningstarnews/posts/2026-12-08.html</link>
     <guid isPermaLink="true">https://lordphoenixsalvation.github.io/morningstarnews/posts/2026-12-08.html</guid>
@@ -138,13 +145,6 @@
     <guid isPermaLink="true">https://lordphoenixsalvation.github.io/morningstarnews/posts/2026-11-17.html</guid>
     <pubDate>Tue, 17 Nov 2026 08:00:00 +0000</pubDate>
     <description>Milburn&#x27;s review lands in full, snow on the Peak District, and Google breaks its own cameras.</description>
-  </item>
-  <item>
-    <title>Britain&#x27;s Youth Jobs Plan Arrives With a Bill Attached</title>
-    <link>https://lordphoenixsalvation.github.io/morningstarnews/posts/2026-11-16.html</link>
-    <guid isPermaLink="true">https://lordphoenixsalvation.github.io/morningstarnews/posts/2026-11-16.html</guid>
-    <pubDate>Mon, 16 Nov 2026 08:00:00 +0000</pubDate>
-    <description>Milburn&#x27;s verdict lands tomorrow, the NHS revolts over zero-hours, and an AI can now pay for things.</description>
   </item>
 </channel>
 </rss>
