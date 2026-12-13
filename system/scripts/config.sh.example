@@ -27,6 +27,13 @@ SITE_URL="${SITE_URL:-https://YOURNAME.github.io/YOUR-REPO}"
 # Leave EMAIL_TO empty ("") to skip email entirely and just publish the paper.
 EMAIL_TO="${EMAIL_TO:-you@example.com}"
 
+# --- The editor's birthday ---------------------------------------------------
+# EDITOR_NAME is used in the birthday line. BIRTHDAY is MM-DD (month-day), so it
+# repeats every year. Leave BIRTHDAY empty ("") for no birthday line at all.
+# The publisher adds the line itself, so it can never be forgotten or doubled.
+EDITOR_NAME="${EDITOR_NAME:-Alex}"
+BIRTHDAY="${BIRTHDAY:-03-14}"
+
 # --- Where you are ----------------------------------------------------------
 # Used by the weather block, the almanac and the satellite pass page.
 # PLACE_NAME        = how it appears in the paper ("Cambridgeshire", "Kent")

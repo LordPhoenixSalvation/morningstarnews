@@ -234,11 +234,19 @@ PLACE_TOWN="Cambridge"
 PLACE_LAT="52.2053"                             # decimal degrees, north positive
 PLACE_LON="0.1218"                              # decimal degrees, east positive
 BBC_WEATHER_ID="2655603"                        # see below
+
+EDITOR_NAME="Alex"                              # used in the birthday line
+BIRTHDAY="12-19"                                # MM-DD, repeats yearly; "" for none
 ```
 
 **Finding your BBC Weather id.** Go to [bbc.co.uk/weather](https://www.bbc.co.uk/weather),
 search your town, and look at the number at the end of the address. For Cambridge
 that's `/weather/2655603`, so the id is `2655603`.
+
+**The birthday line.** With `BIRTHDAY` set to `MM-DD`, the paper carries one
+quiet line under the standfirst on that day each year, e.g. *"A happy birthday
+to Alex..."*. It is added by the publisher, not by the AI, so it can't be
+forgotten or written twice. Set `BIRTHDAY=""` to switch it off.
 
 **Finding your latitude and longitude.** Search "latitude longitude of
 YOUR-TOWN". If you're unsure, Google Maps: right-click your house, and the two

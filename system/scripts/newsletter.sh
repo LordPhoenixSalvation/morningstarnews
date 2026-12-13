@@ -49,7 +49,7 @@ STAGE 2b - WEATHER AND FORAGING: PULL ONLY, NEVER WRITE. Two pieces of the paper
   Run: python3 {{JOBS}}/weather.py
   If it prints, insert that output in full immediately after the standfirst line, before the first section heading. If it prints nothing (it exits non-zero when the BBC feed is down), OMIT the weather block entirely rather than writing your own.
   Run: python3 {{JOBS}}/forage.py
-  If it prints, insert that output in full as the very last thing in the file, after the closing observation. If it prints nothing, omit it.
+  If it prints, insert that output in full as the very last thing in the file, after the closing observation. If it prints nothing, omit it.\n  Do NOT write anything about the editor's birthday yourself - the publisher adds that line automatically on the day, so writing one only doubles it. You may add one short, dry line to the email digest if it is the editor's birthday.
 Do not edit the scripts, their output, or the links they contain.
 
 STAGE 2c - THE REFERENCE PAGES. Run these three, in this order, before publishing. They build the Almanac, the Radio & Satellites page and the Foraging Year page from official data - you do not write any of it, and you must not edit their output:

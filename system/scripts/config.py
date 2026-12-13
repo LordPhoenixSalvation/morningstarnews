@@ -24,6 +24,8 @@ DEFAULTS = {
     "PLACE_TOWN": "Your Town",
     "PLACE_LAT": "52.2053",
     "PLACE_LON": "0.1218",
+    "EDITOR_NAME": "The Editor",
+    "BIRTHDAY": "",
     "BBC_WEATHER_ID": "2655603",
     "RADIO_GRID": "JO02",
 }
@@ -73,3 +75,5 @@ LAT = getf("PLACE_LAT")
 LON = getf("PLACE_LON")
 BBC_ID = get("BBC_WEATHER_ID")
 GRID = get("RADIO_GRID")
+EDITOR_NAME = get("EDITOR_NAME")
+BIRTHDAY = get("BIRTHDAY")     # "MM-DD", or "" for no birthday line

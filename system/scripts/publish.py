@@ -130,6 +130,10 @@ footer.site{margin-top:2.4rem;border-top:1px solid var(--hair);padding-top:.8rem
   text-transform:uppercase;color:var(--dim);display:flex;justify-content:space-between;
   gap:1rem;flex-wrap:wrap}
 
+/* the editor's birthday: a quiet line under the deck, once a year */
+.birthday{margin:.2rem 0 1.4rem;padding:.45rem .7rem;border-left:3px solid var(--accent, #b5651d);
+  background:rgba(181,101,29,.06);font-size:.95rem;font-style:italic}
+
 /* weekly banner */
 .weekly-banner{margin:0 0 1.4rem;padding:.7rem .9rem;border:1px solid var(--ink);
   border-left:5px solid var(--ink);font-family:'Helvetica Neue',Arial,sans-serif;
@@ -371,6 +375,20 @@ def epigraph(date):
             f'<p class="src">&mdash; {html.escape(q["source"])}</p></div>')
 
 
+def birthday_note(date):
+    """A one-line note on the editor's birthday. Returns "" on every other day.
+
+    Done here rather than in the prompt so it cannot be forgotten, worded
+    differently each year, or (as once happened with the closing quote) written
+    twice. BIRTHDAY is "MM-DD" and repeats every year; empty disables it.
+    """
+    if not config.BIRTHDAY or len(date) < 10 or date[5:] != config.BIRTHDAY[-5:]:
+        return ""
+    name = html.escape(config.EDITOR_NAME or "the Editor")
+    return ('<p class="birthday">&#127874; A happy birthday to %s, who has to read '
+            'all of this before you do.</p>' % name)
+
+
 def build_body(md, date):
     md = drop_empty_sections(md)
     xk = re.search(r'\{\{xkcd:(\d+)\}\}', md)
@@ -396,6 +414,9 @@ def build_body(md, date):
     if blocks and blocks[0][0] == "p" and not blocks[0][1].lstrip().startswith(("*", "**")):
         deck = blocks.pop(0)[1].strip()
         parts.append(f'<p class="deck">{html.escape(deck)}</p>')
+    bday = birthday_note(date)
+    if bday:
+        parts.append(bday)
     seen_first_p = False
     for kind, val in blocks:
         if kind == "h1":
