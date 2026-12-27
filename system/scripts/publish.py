@@ -677,26 +677,32 @@ def main():
     open(f"{REPO}/style.css", "w", encoding="utf-8").write(CSS)
     open(f"{REPO}/.nojekyll", "w").write("")
 
-    # homepage = latest daily edition (a weekly never overwrites it)
+    # homepage = the most recent edition of any kind. On Sunday the weekly is the
+    # only paper that day, so it leads the homepage; a banner links to the other.
     eds = published_editions()
-    latest = eds[0] if eds else date
-    lsrc = f"{REPO}/editions/{latest}.md"
-    lbody = build_body(open(lsrc, encoding="utf-8").read(), latest)
-    ltitle_m = re.search(r'^#\s+(.+)$', lsrc and open(lsrc, encoding="utf-8").read(), re.M)
-    ltitle = ltitle_m.group(1).strip() if ltitle_m else "The Fenland Herald"
     weeklies = published_weeklies()
+    latest_daily = eds[0] if eds else None
+    latest_weekly = weeklies[0] if weeklies else None
+    if latest_weekly and (not latest_daily or latest_weekly >= latest_daily):
+        lead, lead_weekly = latest_weekly, True
+    else:
+        lead, lead_weekly = (latest_daily or date), False
+    lead_src = f"{REPO}/editions/{lead}{'-weekly' if lead_weekly else ''}.md"
+    lbody = build_body(open(lead_src, encoding="utf-8").read(), lead)
     wbanner = ""
-    if weeklies:
-        w = weeklies[0]
+    if lead_weekly and latest_daily:
+        wbanner = (f'<p class="weekly-banner"><a href="{SITE}/posts/{latest_daily}.html">'
+                   f'The daily paper &mdash; {pretty_date(latest_daily)}</a></p>')
+    elif (not lead_weekly) and latest_weekly:
+        w = latest_weekly
         wtitle = title_of(f"{REPO}/editions/{w}-weekly.md")
         wbanner = (f'<p class="weekly-banner"><a href="{SITE}/posts/{w}-weekly.html">'
                    f'The Sunday Paper &mdash; {html.escape(wtitle)}</a></p>')
-        lbody = wbanner + lbody
+    lbody = wbanner + lbody
+    home_date = pretty_date(lead)
+    home_ttl = ("The Sunday Paper — " if lead_weekly else "") + home_date
     open(f"{REPO}/index.html", "w", encoding="utf-8").write(
-        shell(f"The Fenland Herald — {pretty_date(latest)}", lbody, pretty_date(latest), is_home=True))
-    if weekly:
-        # and the weekly page itself gets the banner pointing back
-        pass
+        shell(f"The Fenland Herald — {home_ttl}", lbody, home_date, is_home=True))
 
     # history
     by_month = {}
